@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-white font-body text-ink antialiased;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-display;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid #a4ce4e;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-site px-[5%] xl:px-6;
+  }
+  .panel {
+    @apply rounded-lg bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)];
+  }
+
+  /* Price ticket used for the fair price */
+  .ticket {
+    @apply relative overflow-hidden rounded-lg bg-brand-800 text-white;
+  }
+  .tear {
+    @apply relative my-5 border-t-2 border-dashed border-white/20;
+  }
+  .tear::before,
+  .tear::after {
+    content: "";
+    @apply absolute top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-paper;
+  }
+  .tear::before {
+    left: -2.25rem;
+  }
+  .tear::after {
+    right: -2.25rem;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded px-6 text-[15px] font-semibold uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-sun-400 text-ink hover:bg-sun-300;
+  }
+  .btn-sun {
+    @apply btn bg-sun-400 text-ink hover:bg-sun-300;
+  }
+  .btn-dark {
+    @apply btn bg-brand-800 text-white hover:bg-brand-900;
+  }
+  .btn-light {
+    @apply btn bg-white text-brand-900 hover:bg-brand-50;
+  }
+  .btn-ghost {
+    @apply btn bg-white text-ink ring-1 ring-black/15 hover:bg-brand-50;
+  }
+  .btn-outline-light {
+    @apply btn text-white ring-1 ring-white/60 hover:bg-white/10;
+  }
+
+  .choice {
+    @apply flex min-h-[64px] w-full items-center gap-4 rounded-lg bg-white px-4 py-3 text-left text-[16px] font-medium ring-1 ring-[#e0e0e0] transition hover:bg-sun-100 hover:ring-2 hover:ring-sun-400;
+  }
+  .choice-icon {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-brand-50 text-2xl;
+  }
+
+  .input {
+    @apply min-h-[50px] w-full rounded bg-[#f9f9f9] px-4 text-[16px] ring-1 ring-[#e0e0e0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-sun-400;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink/80;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
