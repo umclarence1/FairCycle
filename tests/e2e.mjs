@@ -141,8 +141,8 @@ await test("dashboard: staff sign in, see both pledges, phone-line badge", async
   await page.fill("#pw", STAFF);
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL("**/dashboard");
-  await page.waitForSelector(`text=${webRef}`, { timeout: 15000 });
-  await page.waitForSelector(`text=${callRef}`, { timeout: 15000 });
+  await page.waitForSelector(`table >> text=${webRef}`, { timeout: 15000 });
+  await page.waitForSelector(`table >> text=${callRef}`, { timeout: 15000 });
   const row = page.locator("tr", { hasText: callRef });
   expect(await row.locator("text=Phone line").count(), "phone-line pledge has no badge");
 

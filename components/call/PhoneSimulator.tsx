@@ -26,6 +26,7 @@ export default function PhoneSimulator() {
   const [turn, setTurn] = useState<Turn | null>(null);
   const [lines, setLines] = useState<Line[]>([]);
   const [speaking, setSpeaking] = useState(false);
+  const [nowSaying, setNowSaying] = useState(""); // the sentence being spoken right now, shown on the phone screen
   const [typed, setTyped] = useState("");
   const [callerPhone, setCallerPhone] = useState("024 000 0000");
   const [startedAt, setStartedAt] = useState(0);
@@ -207,6 +208,7 @@ export default function PhoneSimulator() {
       setSpeaking(true);
       for (const s of t.say) {
         if (id !== playId.current) return; // caller pressed a key: barge-in
+        setNowSaying(caption(s, lang).text);
         await playSay(s, lang, id);
       }
       if (id !== playId.current) return;
@@ -290,7 +292,7 @@ export default function PhoneSimulator() {
             <div className="mx-5 mt-4 min-h-[88px] rounded-2xl bg-white/10 px-4 py-3 text-center text-[13px] leading-snug" aria-live="polite">
               {phase === "idle" && <span className="text-white/70">Press the green button to call.</span>}
               {phase === "ringing" && <span className={`inline-block text-white/80 motion-safe:animate-pulse`}>Ringing…</span>}
-              {phase === "live" && <LastCaption lines={lines} />}
+              {phase === "live" && <span>{nowSaying || "…"}</span>}
               {phase === "ended" && (ref ? <span>Reference <b className="text-sun-300">{ref}</b></span> : <span className="text-white/70">Thank you for calling.</span>)}
               {turn?.expect.type === "digits" && phase === "live" && <p className="mt-2 font-mono text-lg tracking-widest">{typed || "_"}</p>}
             </div>
@@ -418,11 +420,6 @@ export default function PhoneSimulator() {
       </section>
     </div>
   );
-}
-
-function LastCaption({ lines }: { lines: Line[] }) {
-  const last = [...lines].reverse().find((l) => l.who === "line" && l.text);
-  return <span>{last?.text ?? "…"}</span>;
 }
 
 // Joins consecutive pieces (e.g. "AppCyclers can pay between" + "two hundred cedis") into one caption.

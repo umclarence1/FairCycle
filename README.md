@@ -82,7 +82,7 @@ On Vercel also set Supabase, otherwise pledges and recordings reset.
 4. The price is explained in Dagbani, amounts in English; captions and the price card appear on screen.
 5. Press 1 (Collection Day) → 1 (Lamashegu). The reference number is read out.
 6. Dashboard: a new pledge with the **Phone line** badge; Lamashegu reaches 5 of 5 and shows *Schedule Collection Day*.
-7. Say: "In real use this is a free short code. Today the line calls you back, so it costs the caller nothing."
+7. Say: "In real use this is a short code. Like other companies' lines, calls cost the normal airtime rate for now; once a telecom sponsor joins, it can become toll-free."
 
 ## Checks before a demo
 

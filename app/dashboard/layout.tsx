@@ -53,7 +53,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </button>
           <div>
             <p className="text-sm font-semibold">FairCycle dashboard</p>
-            <p className="text-xs text-ink/70">AppCyclers Ghana Limited, Tamale</p>
+            <p className="hidden text-xs text-ink/70 sm:block">AppCyclers Ghana Limited, Tamale</p>
           </div>
         </div>
         <div className="flex items-center gap-3">

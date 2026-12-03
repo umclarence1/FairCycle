@@ -215,8 +215,10 @@ export default function PointsPage() {
               <div>
                 <h2 id="ref-h" className="text-xl font-bold text-brand-900">{t("referral.title")}</h2>
                 <p className="mt-1 max-w-md text-ink/80">{t("referral.text")}</p>
-                <p className="mt-2 flex items-center gap-2 text-sm text-ink/80">
-                  <Users size={16} /> {t("referral.joined")}: <b>{acct.referrals}</b> · +{(acct.referrals * REFERRAL_BONUS).toLocaleString()} {t("rewards.points")}
+                <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/80">
+                  <Users size={16} />
+                  <span>{t("referral.joined")}: <b>{acct.referrals}</b></span>
+                  <span>· +{(acct.referrals * REFERRAL_BONUS).toLocaleString()} {t("rewards.points")}</span>
                 </p>
               </div>
             </div>
@@ -270,16 +272,16 @@ export default function PointsPage() {
           <thead>
             <tr className="text-sm text-ink/70">
               <th className="py-2 font-medium">{t("earn.handover")}</th>
-              <th className="py-2 text-right font-medium">{t("rewards.points")}</th>
-              <th className="py-2 text-right font-medium">{t("points.worth")}</th>
+              <th className="py-2 pl-3 text-right font-medium">{t("rewards.points")}</th>
+              <th className="py-2 pl-3 text-right font-medium">{t("points.worth")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#eee]">
             {examples.map((e) => (
               <tr key={e.key}>
                 <td className="py-2.5">{t(e.key)}</td>
-                <td className="py-2.5 text-right font-semibold text-brand-800">{e.points.toLocaleString()}</td>
-                <td className="py-2.5 text-right">{cedis(e.points * POINTS_TO_CEDIS)}</td>
+                <td className="whitespace-nowrap py-2.5 pl-3 text-right font-semibold text-brand-800">{e.points.toLocaleString()}</td>
+                <td className="whitespace-nowrap py-2.5 pl-3 text-right">{cedis(e.points * POINTS_TO_CEDIS)}</td>
               </tr>
             ))}
           </tbody>

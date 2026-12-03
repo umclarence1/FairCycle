@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>FairCycle showcase</title>
+<style>
+  /* Layout modelled on the reference: light background, five phones, the home screen in front in the middle
+     running off the bottom edge, the others overlapping behind it, small brand name top left. */
+  @import url("../node_modules/@fontsource/montserrat/700.css");
+  @import url("../node_modules/@fontsource/montserrat/800.css");
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 2306px; height: 1112px; font-family: Montserrat, sans-serif; overflow: hidden; position: relative;
+         background: radial-gradient(900px 600px at 50% 70%, #ffffff 0%, #f6f9f2 60%, #eef4e8 100%); }
+  .brand { position: absolute; left: 26px; top: 10px; font-size: 30px; font-weight: 800; letter-spacing: 1px; color: #00553A; z-index: 10; }
+
+  .phone { position: absolute; border-radius: 64px; background: #111; padding: 13px;
+           box-shadow: 0 40px 70px -28px rgba(0, 30, 20, 0.45), 0 12px 24px -14px rgba(0, 0, 0, 0.35); }
+  .phone::before { content: ""; position: absolute; top: 24px; left: 50%; width: 132px; height: 34px; margin-left: -66px; border-radius: 20px; background: #000; z-index: 3; }
+  .screen { width: 100%; height: 100%; border-radius: 52px; overflow: hidden; background: #fff; position: relative; }
+  .status { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 8px 38px 0; font-size: 17px; font-weight: 700; color: #111; background: #fff; }
+  .status i { font-style: normal; font-size: 14px; letter-spacing: 1px; }
+  .screen img { width: 100%; height: calc(100% - 54px); object-fit: cover; object-position: top; display: block; }
+  .screen.full img { height: 100%; }
+
+  /* outer pair: smaller, further back */
+  .far-left  { left: 40px;   top: 112px; width: 430px; height: 820px; transform: perspective(2200px) rotateY(16deg); z-index: 1; }
+  .far-right { left: 1836px; top: 112px; width: 430px; height: 820px; transform: perspective(2200px) rotateY(-16deg); z-index: 1; }
+  /* inner pair: a little bigger, overlapping the centre */
+  .left      { left: 400px;  top: 56px;  width: 470px; height: 900px; transform: perspective(2200px) rotateY(9deg); z-index: 2; }
+  .right     { left: 1436px; top: 56px;  width: 470px; height: 900px; transform: perspective(2200px) rotateY(-9deg); z-index: 2; }
+  /* centre: home screen in front, running off the bottom edge */
+  .centre    { left: 868px;  top: -18px; width: 570px; height: 1190px; z-index: 5; border-radius: 76px; padding: 15px; }
+  .centre .screen { border-radius: 62px; }
+  .centre::before { top: 30px; width: 150px; height: 40px; margin-left: -75px; }
+</style>
+</head>
+<body>
+  <div class="brand">FAIRCYCLE</div>
+
+  <div class="phone far-left"><div class="screen"><div class="status"><span>9:41</span><i>▂▄▆ 4G ▮</i></div><img src="screens/redeem.png" alt="Redeem points" /></div></div>
+  <div class="phone left"><div class="screen"><div class="status"><span>9:41</span><i>▂▄▆ 4G ▮</i></div><img src="screens/language.png" alt="Language menu" /></div></div>
+  <div class="phone centre"><div class="screen"><div class="status"><span>9:41</span><i>▂▄▆ 4G ▮</i></div><img src="screens/home.png" alt="Home screen" /></div></div>
+  <div class="phone right"><div class="screen"><div class="status"><span>9:41</span><i>▂▄▆ 4G ▮</i></div><img src="screens/price.png" alt="Fair price" /></div></div>
+  <div class="phone far-right"><div class="screen full" style="background:#032b1e"><img src="screens/phone-line.png" alt="Phone line call" /></div></div>
+</body>
+</html>

@@ -59,7 +59,7 @@ export default function PriceTicket({ est, title }: { est: Estimate; title: stri
       <div className="bg-brand-800 px-6 pb-6 pt-5 text-white">
         <p className="text-[15px] text-white/80">{title}</p>
         <p className="mt-3 text-[15px] text-white/80">{t("price.range")}</p>
-        <p className="font-display text-5xl font-bold leading-none text-sun-400 sm:text-6xl" aria-live="polite">
+        <p className="whitespace-nowrap font-display text-[2.6rem] font-bold leading-none text-sun-400 sm:text-6xl" aria-live="polite">
           {cedis(low)}
           {est.high !== est.low && <span className="text-sun-300">–{high}</span>}
         </p>

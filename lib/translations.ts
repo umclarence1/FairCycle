@@ -1,20 +1,20 @@
 // Server side: the text for each language = machine translation in locales/<lang>.json (status "machine")
 // overlaid with native-speaker corrections saved from the /review page (status "checked").
-import { promises as fs } from "fs";
-import path from "path";
 import en from "@/locales/en.json";
+import dag from "@/locales/dag.json";
+import gur from "@/locales/gur.json";
+import kus from "@/locales/kus.json";
+import twi from "@/locales/twi.json";
 import { getKV, setKV } from "./store";
 import { LANGUAGES, type TrEntry } from "./languages";
 
 const EN = en as Record<string, string>;
 export const EN_KEYS = Object.keys(EN);
 
+// Machine translations are built into the app (not read from disk), so they are there on Vercel too.
+const MACHINE: Record<string, Record<string, string>> = { dag, gur, kus, twi };
 async function machineFile(lang: string): Promise<Record<string, string>> {
-  try {
-    return JSON.parse(await fs.readFile(path.join(process.cwd(), "locales", `${lang}.json`), "utf8"));
-  } catch {
-    return {};
-  }
+  return MACHINE[lang] ?? {};
 }
 
 export async function reviewed(lang: string): Promise<Record<string, TrEntry>> {

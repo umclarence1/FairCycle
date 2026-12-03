@@ -252,7 +252,6 @@
   "referral.whatsapp": "Ʒiɛmiya binshɛli zuɣu",
   "referral.share.msg": "Zaŋmiya taŋkpaɣu lo firilatamdigu maa niŋ liɣiri alali. Zaŋmi n jɛnjɛŋŋmaa:",
   "earn.title": "Bɛ ni yɛn bɔhi shɛm",
-  "earn.each": "yinoyino",
   "earn.friend": "Zɔri n-zaŋdi a zaligu ni",
   "earn.rules": "Kpalansi yi laɣim a nɛma n-ti pahi.",
   "rewards.repair": "mali shɛli bɛ ni zaŋ shɛli bɛ ni zaŋ laɣiŋgu shɛli yoli doli taba",
@@ -271,5 +270,17 @@
   "earn.ex3": "Ŋmɛnditol’ la mini ŋmɛnditol’ la",
   "earn.ex4": "bɛ ni zaŋ malibu ni bɛ nyina 5 mini ʒiʒiʒiinitaba 5 bɛn zaŋ gbibi a zaligu ni",
   "earn.valid": "Yɛla bɛ ni zaŋ pahi chira pinaayi naai.",
-  "earn.check": "Kpahimmi a noya niŋ kpe bee n-boli Appiclyclesar' naŋgbampibili. Naawuni ka Silimiiŋa."
+  "earn.check": "Kpahimmi a noya niŋ kpe bee n-boli Appiclyclesar' naŋgbampibili. Naawuni ka Silimiiŋa.",
+  "voice.redeem.menu": "Nyini n-ti taɣi saazuɣu ni bihi kɔbisiyɛri 5%, nyin' zaŋmiya 1. Nyini n-ti taɣi 800 noya ni lahabaya bɔbili, nyin' zaŋmiya 2. Nyini n-ti taɣi naŋgbampiba tusaayi n-ti taɣi cedis Mobiliy tia, nyin' zaŋmiya 3. Naai, nyin’ kpahimmiya 9.",
+  "voice.redeem.confirm": "N ni chɛ ka ti nya kpe, nyin’ zaŋmiya pinaayi. Yihibu, kpahimmiya 2.",
+  "voice.redeem.done": "A suhigu deei. A ni ti nya li kalinli ni hawa pinaasi n-kpɛhi.",
+  "voice.redeem.short": "Yi na ʒi n-chɛ ka laara ŋɔ.",
+  "voice.redeem.notyet": "A simdi ka a ti zaŋ pɔnchahi kɔbiga n-ti taɣi saazuɣu. Kpaŋmi amaŋa n-ti bɔhi din ni kura n-nya pahi.",
+  "points.expireOn": "noya ni din bahindi nyaaŋa",
+  "points.pin": "Yi kalinlinim’ maa zaa yino",
+  "points.pin.help": "Di wuhiri ni ŋaŋa mi nyɛla din nyɛ a baŋsim. A nya li niŋdi a saawara zaligu ni.",
+  "earn.perCedi": "noya zaŋ chaŋ di polo. GH¢1 Yaɣimɛriba mi yɔri a, ka yuuni liɣiri din bahindi nyaaŋa",
+  "earn.bonus": "noya ni pahi bateri ni jaaŋgbɛhi bee kpalu’ dari zaa zuɣu, dama di nyɛla zaɣ’ kpaliŋga",
+  "ledger.sent": "tim n-ti o",
+  "ledger.received": "Deei yi sani"
 }
